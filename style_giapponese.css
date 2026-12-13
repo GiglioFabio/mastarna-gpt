@@ -1,0 +1,183 @@
+/* Stile giapponese: carta washi, inchiostro e sigillo rosso */
+:root {
+  --paper: #f6f1e4;
+  --ink: #1c1b19;
+  --red: #bc002d;
+  --indigo: #223a5e;
+  --line: #cfc4a8;
+  font-family:
+    "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  color: var(--ink);
+  background: var(--indigo);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  /* motivo a onde */
+  background:
+    radial-gradient(
+        circle at 50% 100%,
+        transparent 14px,
+        #ffffff1f 15px 16px,
+        transparent 17px 22px,
+        #ffffff1f 23px 24px,
+        transparent 25px
+      )
+      0 0 / 56px 28px,
+    var(--indigo);
+}
+main {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 28px 24px;
+  line-height: 1.6;
+  background: var(--paper);
+  border-top: 10px solid var(--ink);
+  border-bottom: 10px solid var(--ink);
+  box-shadow: 0 10px 30px #00000059;
+  animation: unroll 0.5s ease;
+}
+.panel::before {
+  content: "マスタルナ";
+  display: block;
+  margin-bottom: 4px;
+  padding-right: 60px;
+  color: var(--red);
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  text-align: left;
+}
+/* sigillo */
+.panel::after {
+  content: "占";
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 1.5rem;
+  border-radius: 6px;
+  transform: rotate(-6deg);
+}
+h1,
+h2 {
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(1.7rem, 8vw, 2.7rem);
+}
+.tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--indigo);
+}
+.muted {
+  color: #6b6455;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+button:hover,
+button.selected {
+  background: #bc002d12;
+  border-color: var(--red);
+}
+button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+button.primary {
+  width: 100%;
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+  letter-spacing: 0.15em;
+}
+button.link {
+  border: 0;
+  background: none;
+  padding: 14px 0 0;
+  color: var(--indigo);
+}
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.answers button {
+  text-align: left;
+  border-left: 5px solid var(--ink);
+}
+.answers button:hover,
+.answers button.selected {
+  border-left-color: var(--red);
+}
+.progress {
+  height: 4px;
+  background: var(--line);
+}
+.progress div {
+  height: 100%;
+  background: var(--red);
+  transition: width 0.6s ease;
+}
+.picture {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 16px 0;
+  border: 4px solid var(--ink);
+}
+.terminal {
+  list-style: none;
+  padding: 0;
+  min-height: 20rem;
+}
+.terminal li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  animation: unroll 0.4s ease;
+}
+.result {
+  text-align: center;
+}
+.result h1 {
+  color: var(--red);
+}
+@keyframes unroll {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
